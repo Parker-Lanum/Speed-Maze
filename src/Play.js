@@ -13,23 +13,29 @@ class Play extends Phaser.Scene {
         })
 
         this.load.image('background', './assets/background.png')
+        this.load.image('key', './assets/key.png')
+        this.load.image('wall', './assets/wall.png')
     }
 
     create() {
         this.background = this.add.sprite(0, 0, "background").setOrigin(0, 0)
 
-        this.player=this.physics.add.sprite(width, height, 'character', 1).setScale(2)
-        this.player.body.setCollideWorldBounds(true)
-        this.player.body.setSize(32,32).setOffset(8,16)
-
-
-		// Check when objects like crates or the player collide with objects in this.staticGroup (like walls)
+        // Check when objects like crates or the player collide with objects in this.staticGroup (like walls)
 		this.objects = this.physics.add.group()
         this.staticGroup = this.physics.add.staticGroup()
 
-        this.wall1 = new Wall(this, 1000, 1000, this.staticGroup)
+        this.wall1 = new Wall(this, 1500, 1500, 512, 512, this.staticGroup)
+        
+        this.key1 = new Key(this, 2000, 2000, this.objects)
 
-		this.physics.add.collider(this.player, this.staticGroup, (obj1, obj2) => {})
+        this.player=this.physics.add.sprite(2048, 1536, 'character', 1).setScale(2)
+        this.player.body.setCollideWorldBounds(true)
+        this.player.body.setSize(32,32).setOffset(8,16)
+                
+        this.player.hasKey = false
+        		
+        this.physics.add.collider(this.player, this.staticGroup, (obj1, obj2) => {})
+
 
         this.anims.create({
             key: 'idle-down',
@@ -115,11 +121,11 @@ class Play extends Phaser.Scene {
 
 
         //camera
-		this.cameras.main.setBounds(0, 0, 4000, 3000)
+		this.cameras.main.setBounds(0, 0, 4096, 3072)
 		this.cameras.main.startFollow(this.player, true, 0.1, 0.1)
 
 		//extend world physics	
-        this.physics.world.setBounds(0, 0, 4000, 3000)
+        this.physics.world.setBounds(0, 0, 4096, 3072)
 	
 
 		// Create Timer
@@ -191,8 +197,8 @@ class Play extends Phaser.Scene {
 		}
 
         if (Math.round(this.elapsedTime)%30==0){
-			this.player.x = width
-            this.player.y = height
+			this.player.x = 2048
+            this.player.y = 1536
 		}
     }
 }
