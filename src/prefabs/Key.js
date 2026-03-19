@@ -6,6 +6,6 @@ class Key extends Phaser.GameObjects.Sprite {
         group.add(this)
 
         this.setOrigin(0.5)
-        this.setScale(2)
+        this.setScale(3)
     }
 }

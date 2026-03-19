@@ -5,7 +5,7 @@ class Wall extends Phaser.GameObjects.TileSprite {
         scene.add.existing(this)
         group.add(this)
 
-        this.setOrigin(0.5)
+        this.setOrigin(0)
 
         this.body.setSize(width, height)
         this.body.updateFromGameObject()
