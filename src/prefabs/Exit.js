@@ -3,7 +3,8 @@ class Exit extends Phaser.GameObjects.Sprite {
         super(scene, x, y, 'exit')
 
         scene.add.existing(this)
-        
+        group.add(this)
+
         this.setOrigin(0, 0)
     }
 }

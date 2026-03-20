@@ -6,6 +6,8 @@ class Win extends Phaser.Scene {
 
     create() {
         this.cameras.main.setBackgroundColor('#ffffff')
+        cursors=this.input.keyboard.createCursorKeys()
+
 
         //wintext
 		this.winText = this.add.text(window.innerWidth/2, 20, 'You Escaped the Maze!\n Press Any Direction to Play Again.', {
