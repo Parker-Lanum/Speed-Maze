@@ -4,7 +4,7 @@ class Play extends Phaser.Scene {
     }
 
     init(){
-        this.PLAYER_VELOCITY = 350
+        this.PLAYER_VELOCITY = 400
     }
 
     preload() {
@@ -23,7 +23,7 @@ class Play extends Phaser.Scene {
     }
 
     create() {
-        this.background = this.add.sprite(0, 0, "background").setOrigin(0, 0)
+        this.cameras.main.setBackgroundColor('#ffffff')
 
         this.pickupSFX = this.sound.add('pickup', { 
 			loop: false, 
@@ -45,17 +45,112 @@ class Play extends Phaser.Scene {
         this.exitGroup = this.physics.add.group()
         this.staticGroup = this.physics.add.staticGroup()
 
-        this.wall1 = new Wall(this, 1200, 1000, 512, 128, this.staticGroup)
-        this.wall2 = new Wall(this, 2112, 1792, 512, 64, this.staticGroup)
-        this.wall3 = new Wall(this, 1536, 1792, 512, 64, this.staticGroup)
+        new Wall(this, 0,    0,    4096, 64,   this.staticGroup)  // top left of exit
+        new Wall(this, 0,    3008, 1636, 64,   this.staticGroup)  // bottom left of entry
+        new Wall(this, 2045, 3008, 2051, 64,   this.staticGroup)  // bottom right of entry
+        new Wall(this, 0,    0,    64,   3072, this.staticGroup)  // left
+        new Wall(this, 4032, 0,    64,   3072, this.staticGroup)  // right
+
+        // ── HORIZONTAL WALLS ──
+        new Wall(this, 0,    582,  409, 64, this.staticGroup)  // h r1c0
+        new Wall(this, 1227, 582,  409, 64, this.staticGroup)  // h r1c3
+        new Wall(this, 1636, 582,  409, 64, this.staticGroup)  // h r1c4
+        new Wall(this, 2045, 582,  409, 64, this.staticGroup)  // h r1c5
+        new Wall(this, 2454, 582,  409, 64, this.staticGroup)  // h r1c6
+        new Wall(this, 3272, 582,  409, 64, this.staticGroup)  // h r1c8
+        new Wall(this, 0,    889,  409, 64, this.staticGroup)  // h r2c0
+        new Wall(this, 818,  889,  409, 64, this.staticGroup)  // h r2c2
+        new Wall(this, 1227, 889,  409, 64, this.staticGroup)  // h r2c3
+        new Wall(this, 409,  1196, 409, 64, this.staticGroup)  // h r3c1
+        new Wall(this, 1227, 1196, 409, 64, this.staticGroup)  // h r3c3
+        new Wall(this, 1636, 1196, 409, 64, this.staticGroup)  // h r3c4
+        new Wall(this, 2454, 1196, 409, 64, this.staticGroup)  // h r3c6
+        new Wall(this, 2863, 1196, 409, 64, this.staticGroup)  // h r3c7
+        new Wall(this, 818,  1503, 409, 64, this.staticGroup)  // h r4c2
+        new Wall(this, 1227, 1503, 409, 64, this.staticGroup)  // h r4c3
+        new Wall(this, 1636, 1503, 409, 64, this.staticGroup)  // h r4c4
+        new Wall(this, 2045, 1503, 409, 64, this.staticGroup)  // h r4c5
+        new Wall(this, 3681, 1503, 409, 64, this.staticGroup)  // h r4c9
+        new Wall(this, 0,    1810, 409, 64, this.staticGroup)  // h r5c0
+        new Wall(this, 409,  1810, 409, 64, this.staticGroup)  // h r5c1
+        new Wall(this, 818,  1810, 409, 64, this.staticGroup)  // h r5c2
+        new Wall(this, 1227, 1810, 409, 64, this.staticGroup)  // h r5c3
+        new Wall(this, 2045, 1810, 409, 64, this.staticGroup)  // h r5c5
+        new Wall(this, 1227, 2117, 409, 64, this.staticGroup)  // h r6c3
+        new Wall(this, 1636, 2117, 409, 64, this.staticGroup)  // h r6c4
+        new Wall(this, 2045, 2117, 409, 64, this.staticGroup)  // h r6c5
+        new Wall(this, 2454, 2117, 409, 64, this.staticGroup)  // h r6c6
+        new Wall(this, 2863, 2117, 409, 64, this.staticGroup)  // h r6c7
+        new Wall(this, 409,  2424, 409, 64, this.staticGroup)  // h r7c1
+        new Wall(this, 818,  2424, 409, 64, this.staticGroup)  // h r7c2
+        new Wall(this, 1227, 2424, 409, 64, this.staticGroup)  // h r7c3
+        new Wall(this, 1636, 2424, 409, 64, this.staticGroup)  // h r7c4
+        new Wall(this, 0,    2731, 409, 64, this.staticGroup)  // h r8c0
+        new Wall(this, 2045, 2731, 409, 64, this.staticGroup)  // h r8c5
+        new Wall(this, 3272, 2731, 409, 64, this.staticGroup)  // h r8c8
+        new Wall(this, 3681, 2731, 409, 64, this.staticGroup)  // h r8c9
+
+        // ── VERTICAL WALLS ──
+        new Wall(this, 1604, 0,    64, 307, this.staticGroup)  // v r0c3
+        new Wall(this, 2013, 0,    64, 307, this.staticGroup)  // v r0c4
+        new Wall(this, 2831, 0,    64, 307, this.staticGroup)  // v r0c6
+        new Wall(this, 786,  307,  64, 307, this.staticGroup)  // v r1c1
+        new Wall(this, 1195, 307,  64, 307, this.staticGroup)  // v r1c2
+        new Wall(this, 2013, 307,  64, 307, this.staticGroup)  // v r1c4
+        new Wall(this, 2422, 307,  64, 307, this.staticGroup)  // v r1c5
+        new Wall(this, 3240, 307,  64, 307, this.staticGroup)  // v r1c7
+        new Wall(this, 786,  614,  64, 307, this.staticGroup)  // v r2c1
+        new Wall(this, 2831, 614,  64, 307, this.staticGroup)  // v r2c6
+        new Wall(this, 3649, 614,  64, 307, this.staticGroup)  // v r2c8
+        new Wall(this, 786,  921,  64, 307, this.staticGroup)  // v r3c1
+        new Wall(this, 2013, 921,  64, 307, this.staticGroup)  // v r3c4
+        new Wall(this, 2422, 921,  64, 307, this.staticGroup)  // v r3c5
+        new Wall(this, 3240, 921,  64, 307, this.staticGroup)  // v r3c7
+        new Wall(this, 3649, 921,  64, 307, this.staticGroup)  // v r3c8
+        new Wall(this, 377,  1228, 64, 307, this.staticGroup)  // v r4c0
+        new Wall(this, 1195, 1228, 64, 307, this.staticGroup)  // v r4c2
+        new Wall(this, 2831, 1228, 64, 307, this.staticGroup)  // v r4c6
+        new Wall(this, 3240, 1228, 64, 307, this.staticGroup)  // v r4c7
+        new Wall(this, 786,  1535, 64, 307, this.staticGroup)  // v r5c1
+        new Wall(this, 2422, 1535, 64, 307, this.staticGroup)  // v r5c5
+        new Wall(this, 2831, 1535, 64, 307, this.staticGroup)  // v r5c6
+        new Wall(this, 3649, 1535, 64, 307, this.staticGroup)  // v r5c8
+        new Wall(this, 786,  1842, 64, 307, this.staticGroup)  // v r6c1
+        new Wall(this, 2831, 1842, 64, 307, this.staticGroup)  // v r6c6
+        new Wall(this, 3240, 1842, 64, 307, this.staticGroup)  // v r6c7
+        new Wall(this, 3649, 1842, 64, 307, this.staticGroup)  // v r6c8
+        new Wall(this, 377,  2149, 64, 307, this.staticGroup)  // v r7c0
+        new Wall(this, 786,  2149, 64, 307, this.staticGroup)  // v r7c1
+        new Wall(this, 2422, 2149, 64, 307, this.staticGroup)  // v r7c5
+        new Wall(this, 2831, 2149, 64, 307, this.staticGroup)  // v r7c6
+        new Wall(this, 3649, 2149, 64, 307, this.staticGroup)  // v r7c8
+        new Wall(this, 1195, 2456, 64, 307, this.staticGroup)  // v r8c2
+        new Wall(this, 2013, 2456, 64, 307, this.staticGroup)  // v r8c4
+        new Wall(this, 2831, 2456, 64, 307, this.staticGroup)  // v r8c6
+        new Wall(this, 3240, 2456, 64, 307, this.staticGroup)  // v r8c7
+        new Wall(this, 786,  2763, 64, 307, this.staticGroup)  // v r9c1
+        new Wall(this, 1604, 2763, 64, 307, this.staticGroup)  // v r9c3
+        new Wall(this, 2831, 2763, 64, 307, this.staticGroup)  // v r9c6
         
-        this.key1 = new Key(this, 2000, 2000, this.itemGroup)
+        new Wall(this, 1200, 2150, 64, 128, this.staticGroup)
+        this.lock1 = new Lock(this, 1200, 2150+128, this.lockGroup)
+        new Wall(this, 1200, 2150+64+128, 64, 128, this.staticGroup)
 
-        this.lock1 = new Lock(this, 2048, 1792, this.lockGroup)
+        new Wall(this, 2450, 900, 128+64, 64, this.staticGroup)
+        this.lock2 = new Lock(this, 2450+128+64, 900, this.lockGroup)
+        new Wall(this, 2450+128+64+64, 900, 128+64, 64, this.staticGroup)
 
-        this.exit1 = new Exit(this, 2048, 1792-64, this.exitGroup)
+        new Wall(this, 3250, 2150, 64, 128, this.staticGroup)
+        this.lock1 = new Lock(this, 3250, 2150+128, this.lockGroup)
+        new Wall(this, 3250, 2150+64+128, 64, 128, this.staticGroup)
 
-        this.player=this.physics.add.sprite(2048, 1536, 'character', 1).setScale(2)
+        this.key1 = new Key(this, 600, 2350, this.itemGroup)
+        this.key2 = new Key(this, 200, 750, this.itemGroup)
+        this.key3 = new Key(this, 2250, 500, this.itemGroup)
+
+        this.exit1 = new Exit(this, 3900, 2900, this.exitGroup)
+
+        this.player=this.physics.add.sprite(1900, 3000, 'character', 1).setScale(2)
         this.player.body.setCollideWorldBounds(true)
         this.player.body.setSize(30,30).setOffset(8,16)
                 
@@ -244,8 +339,8 @@ class Play extends Phaser.Scene {
 		}
 
         if (Math.round(this.elapsedTime)%30==0){
-			this.player.x = 2048
-            this.player.y = 1536
+			this.player.x = 1900
+            this.player.y = 3000
 		}
 
         //Update Keys Held
