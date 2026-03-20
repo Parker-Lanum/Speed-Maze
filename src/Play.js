@@ -16,14 +16,33 @@ class Play extends Phaser.Scene {
         this.load.image('key', './assets/key.png')
         this.load.image('wall', './assets/wall.png')
         this.load.image('lock', './assets/lock.png')
+        this.load.image('exit', './assets/exit.png')
+
+        this.load.audio('pickup', './assets/pickup_sound.wav')
+        this.load.audio('unlock', './assets/unlock_sound.wav')
     }
 
     create() {
         this.background = this.add.sprite(0, 0, "background").setOrigin(0, 0)
 
+        this.pickupSFX = this.sound.add('pickup', { 
+			loop: false, 
+			detune: 0, // Ensures no pitch distortions
+			rate: 1,   // Default playback speed
+			volume: 0.7 //too loud!
+		})
+
+        this.unlockSFX = this.sound.add('unlock', { 
+			loop: false, 
+			detune: 0, // Ensures no pitch distortions
+			rate: 1,   // Default playback speed
+			volume: 0.7 //too loud!
+		})
+
         // Check when objects like the player collide with objects in this.staticGroup (like walls)
 		this.itemGroup = this.physics.add.group()
         this.lockGroup = this.physics.add.group()
+        this.exitGroup = this.physics.add.group()
         this.staticGroup = this.physics.add.staticGroup()
 
         this.wall1 = new Wall(this, 1200, 1000, 512, 128, this.staticGroup)
@@ -33,6 +52,8 @@ class Play extends Phaser.Scene {
         this.key1 = new Key(this, 2000, 2000, this.itemGroup)
 
         this.lock1 = new Lock(this, 2048, 1792, this.lockGroup)
+
+        this.exit1 = new Exit(this, 2048, 1792-64, this.exitGroup)
 
         this.player=this.physics.add.sprite(2048, 1536, 'character', 1).setScale(2)
         this.player.body.setCollideWorldBounds(true)
@@ -50,16 +71,19 @@ class Play extends Phaser.Scene {
             if (this.player.keysHeld){
                 lock.destroy()
                 this.player.keysHeld--
-                //play unlock sfx
+                this.unlockSFX.play()
             }
         })
 
         this.physics.add.collider(this.player, this.itemGroup, (player, obj) => {
             this.player.keysHeld++
             obj.destroy()
-            //play pickup sfx
+            this.pickupSFX.play()
         })
 
+        this.physics.add.collider(this.player, this.exitGroup, (player, exit) => {
+            this.scene.start('winScene') 
+        })
 
 
         this.anims.create({
@@ -144,7 +168,6 @@ class Play extends Phaser.Scene {
 
         cursors=this.input.keyboard.createCursorKeys()
 
-
         //camera
 		this.cameras.main.setBounds(0, 0, 4096, 3072)
 		this.cameras.main.startFollow(this.player, true, 0.1, 0.1)
@@ -152,17 +175,10 @@ class Play extends Phaser.Scene {
 		//extend world physics	
         this.physics.world.setBounds(0, 0, 4096, 3072)
 	
-
-		// Create Timer
-		//this.timerText = this.add.text(window.innerWidth-50, 20, 'TIME: 0', {
-		//	fontSize: `${window.innerWidth * 0.02}px`,
-		//	fill: '#000000',
-		//	fontFamily: 'Arial'
-		//}).setOrigin(1, 0).setScrollFactor(0); // Align text to top-right corner
 		
 		this.elapsedTime = 0; // Initialize timer
 
-		//TEMPORARY COUNTDOWN
+		//COUNTDOWN
 		this.countdownText = this.add.text(window.innerWidth/2, 20, 'RESET IN: 10', {
 			fontSize: `${window.innerWidth * 0.03}px`,
 			fill: '#000000',
@@ -217,8 +233,6 @@ class Play extends Phaser.Scene {
         // Update Timer
 		this.elapsedTime += dt; // Convert from milliseconds to seconds
         
-		//this.timerText.setText('TIME: ' + Math.round(this.elapsedTime))
-
 		// Update countdown
 		this.countdownText.setText('RESET IN: ' + (30-Math.round(this.elapsedTime)%30))
 		if (30-Math.round(this.elapsedTime)%30<10){
@@ -236,5 +250,6 @@ class Play extends Phaser.Scene {
 
         //Update Keys Held
         this.keysText.setText('Keys Held: ' + this.player.keysHeld)
+
     }
 }
